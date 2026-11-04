@@ -1,0 +1,34 @@
+{
+  "motor_file": "/Users/brielle/VSCode/DBF-2026-2027/propulsion/data/DBF_Motor_Specs_Researched.xlsx",
+  "apc_folder": "/Users/brielle/VSCode/DBF-2026-2027/propulsion/data/apc-performance-files/PERFILES2",
+  "voltages": 21.6,
+  "rho": 1.075,
+  "cases": [
+    {
+      "name": "static",
+      "airspeed": 0
+    },
+    {
+      "name": "cruise",
+      "airspeed": 20
+    }
+  ],
+  "current_derate": 1,
+  "system_current_limit_A": 100,
+  "W_N": 155.6877,
+  "min_static_TW": 0,
+  "LD_cruise": 10,
+  "cruise_drag_N": 15.56877,
+  "thrust_margin": 1.2,
+  "pack_Wh": 100,
+  "usable_frac": 1,
+  "target_minutes": 7.5,
+  "power_budget_W": 800,
+  "require_energy": false,
+  "D_min_in": 14,
+  "D_max_in": 22,
+  "electric_only": true,
+  "only_props": [],
+  "top_n": 15,
+  "run_label": "35lb_6S"
+}
