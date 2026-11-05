@@ -49,12 +49,19 @@ cfg.only_props = strings(0, 1);   % e.g. ["17x10E", "18x12E"] overrides the filt
 
 cfg.top_n = 15;                   % combos in the meeting heatmap
 cfg.run_label = "35lb_6S";        % added to the run folder name, "" for none
+cfg.use_uiuc_correction = true;   % false = raw APC data (see apply_uiuc_correction.m)
 
 %% 2. Load candidates
 
 [motors, skipped] = load_motor_candidates(cfg.motor_file, cfg.current_derate);
 props = load_prop_candidates(cfg.apc_folder, cfg.D_min_in, cfg.D_max_in, ...
     cfg.electric_only, cfg.only_props);
+if cfg.use_uiuc_correction
+    for j = 1:numel(props)
+        props(j).perf = apply_uiuc_correction(props(j).perf, props(j).D_in);
+    end
+    cfg.run_label = cfg.run_label + "_corrected";
+end
 
 if isempty(motors), error("No usable motors loaded."); end
 if isempty(props),  error("No props matched the filter."); end
